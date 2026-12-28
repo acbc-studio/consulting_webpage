@@ -1,537 +1,359 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"/>
-  <title>ACBC Consulting</title>
-  <meta content="width=device-width, initial-scale=1" name="viewport"/>
-  <link href="assets/favicon.svg" rel="icon" type="image/svg+xml"/>
-  <link href="assets/favicon.svg" rel="apple-touch-icon"/>
-  <link href="https://fonts.googleapis.com" rel="preconnect"/>
-  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin="anonymous"/>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300&family=Open+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet"/>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ACBC Consulting | Climate, housing and health expertise, before and after engagement</title>
+  <meta name="description" content="We help equity-centered nonprofits and consulting firms before and after community engagement, from questions and guides to findings your team can act on.">
+  <link rel="canonical" href="https://acbcconsulting.com/">
 
-  <style>
-    /* ── RESET ── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-    img  { display: block; max-width: 100%; height: auto; }
-    a    { color: inherit; }
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ACBC Consulting">
+  <meta property="og:title" content="ACBC Consulting | Climate, housing and health expertise, before and after engagement">
+  <meta property="og:description" content="We help equity-centered nonprofits and consulting firms before and after community engagement, from questions and guides to findings your team can act on.">
+  <meta property="og:url" content="https://acbcconsulting.com/">
+  <meta property="og:image" content="https://acbcconsulting.com/assets/hero-watering.jpg">
+  <meta property="og:image:width" content="1100">
+  <meta property="og:image:height" content="1100">
+  <meta property="og:image:alt" content="A watering can pouring over young garden greens">
+  <meta name="twitter:card" content="summary_large_image">
 
-    /* ── TOKENS ── */
-    :root {
-      /* Color */
-      --c-ink:      #0f0f0f;
-      --c-mid:      #464440;
-      --c-muted:    #97948e;
-      --c-rule:     #dedbd4;
-      --c-surface:  #f6f4f0;
-      --c-white:    #ffffff;
-      --c-accent:   #3a6b4a;
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
-      /* Type — four clear levels */
-      --t-display:  clamp(3.5rem, 8vw, 6.25rem);   /* Hero headline      */
-      --t-heading:  clamp(1.25rem, 2.5vw, 1.75rem); /* Section headings   */
-      --t-body:     1rem;                            /* Body copy          */
-      --t-label:    0.625rem;                        /* Eyebrows / labels  */
-
-      /* Weight per level */
-      --w-display:  200;
-      --w-heading:  300;
-      --w-body:     400;
-      --w-label:    700;
-
-      /* Leading per level */
-      --lh-display: 0.92;
-      --lh-heading: 1.2;
-      --lh-body:    1.8;
-
-      /* Tracking per level */
-      --ls-display: -0.04em;
-      --ls-heading: -0.02em;
-      --ls-body:    0.005em;
-      --ls-label:   0.2em;
-
-      /* Spacing — 8px grid */
-      --sp-1: 0.5rem;   /*  8 */
-      --sp-2: 1rem;     /* 16 */
-      --sp-3: 1.5rem;   /* 24 */
-      --sp-4: 2rem;     /* 32 */
-      --sp-6: 3rem;     /* 48 */
-      --sp-8: 4rem;     /* 64 */
-      --sp-12: 6rem;    /* 96 */
-      --sp-16: 8rem;    /* 128 */
-
-      /* Layout */
-      --gutter:    clamp(1.75rem, 5vw, 5rem);
-      --col-max:   1140px;
-      --col-prose: 56ch;
-
-      /* Fonts */
-      --ff-display: 'Montserrat', sans-serif;
-      --ff-body:    'Open Sans', sans-serif;
-    }
-
-    /* ── BASE ── */
-    body {
-      font-family: var(--ff-body);
-      font-size: var(--t-body);
-      font-weight: var(--w-body);
-      letter-spacing: var(--ls-body);
-      line-height: var(--lh-body);
-      color: var(--c-ink);
-      background: var(--c-white);
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* ── LAYOUT ── */
-    .wrap {
-      width: 100%;
-      max-width: var(--col-max);
-      padding-left: var(--gutter);
-      padding-right: var(--gutter);
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .hr {
-      border: none;
-      border-top: 1px solid var(--c-rule);
-      margin: 0;
-    }
-
-    /* ── NAV ── */
-    .nav {
-      padding-top: var(--sp-4);
-      padding-bottom: var(--sp-4);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--c-rule);
-    }
-
-    .nav__logo img { height: 56px; width: auto; }
-
-    /* ── TRANSITION BANNER ── */
-    .transition-band {
-      border-bottom: 1px solid var(--c-rule);
-      padding-top: var(--sp-6);
-      padding-bottom: var(--sp-6);
-    }
-
-    .transition-band__inner {
-      display: grid;
-      grid-template-columns: 10rem 1fr;
-      gap: 0 clamp(2.5rem, 4vw, 4.5rem);
-      align-items: baseline;
-    }
-
-    .transition-band__label {
-      font-family: var(--ff-display);
-      font-size: var(--t-label);
-      font-weight: var(--w-label);
-      letter-spacing: var(--ls-label);
-      text-transform: uppercase;
-      color: var(--c-muted);
-    }
-
-    .transition-band__message {
-      font-family: var(--ff-body);
-      font-size: clamp(1rem, 1.4vw, 1.0625rem);
-      font-weight: 300;
-      line-height: 1.6;
-      color: var(--c-mid);
-    }
-
-    .transition-band__link {
-      color: var(--c-ink);
-      font-weight: 400;
-      text-decoration: none;
-      border-bottom: 1px solid var(--c-ink);
-      padding-bottom: 1px;
-      transition: opacity 0.15s;
-      white-space: nowrap;
-    }
-    .transition-band__link:hover { opacity: 0.45; }
-
-    /* ── HERO ── */
-    .hero {
-      padding-top: var(--sp-16);
-      padding-bottom: var(--sp-12);
-    }
-
-    .hero__headline {
-      font-family: var(--ff-display);
-      font-size: var(--t-display);
-      font-weight: var(--w-display);
-      letter-spacing: var(--ls-display);
-      line-height: var(--lh-display);
-      color: var(--c-ink);
-      max-width: 13ch;
-      margin-bottom: var(--sp-8);
-    }
-
-    .hero__word--dissolve {
-      display: inline-block;
-      opacity: 0;
-      transition: opacity 4s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .hero__word--dissolve.visible {
-      opacity: 1;
-    }
-
-    .hero__body {
-      font-family: var(--ff-body);
-      font-size: clamp(1rem, 1.4vw, 1.0625rem);
-      font-weight: 300;
-      line-height: 1.85;
-      letter-spacing: 0.01em;
-      color: var(--c-mid);
-      max-width: var(--col-prose);
-    }
-
-    /* ── SECTION SHELL ── */
-    .section {
-      padding-top: var(--sp-12);
-      padding-bottom: var(--sp-12);
-    }
-
-    /* Two-column: narrow label + wide content */
-    .section__row {
-      display: grid;
-      grid-template-columns: 10rem 1fr;
-      gap: 0 clamp(2.5rem, 4vw, 4.5rem);
-      align-items: start;
-    }
-
-    /* ── LABEL ── */
-    .label {
-      font-family: var(--ff-display);
-      font-size: var(--t-label);
-      font-weight: var(--w-label);
-      letter-spacing: var(--ls-label);
-      text-transform: uppercase;
-      color: var(--c-muted);
-      line-height: 1.6;
-      padding-top: 0.35rem; /* optical align to heading cap height */
-    }
-
-    /* ── SECTION CONTENT ── */
-    .content__heading {
-      font-family: var(--ff-display);
-      font-size: var(--t-heading);
-      font-weight: var(--w-heading);
-      letter-spacing: var(--ls-heading);
-      line-height: var(--lh-heading);
-      color: var(--c-ink);
-      margin-bottom: var(--sp-4);
-    }
-
-    /* Default body text — single column */
-    .content__body {
-      font-size: var(--t-body);
-      line-height: var(--lh-body);
-      color: var(--c-mid);
-      max-width: var(--col-prose);
-    }
-
-    /* Body paragraphs — vertical spacing */
-    .content__body p + p { margin-top: var(--sp-2); }
-
-    .content__body a {
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      text-decoration-thickness: 1px;
-      text-decoration-color: var(--c-rule);
-      transition: text-decoration-color 0.15s;
-    }
-    .content__body a:hover { text-decoration-color: var(--c-ink); }
-
-    /* Two-column body variant — MVP */
-    .content__body--2col {
-      max-width: none;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0 var(--sp-8);
-    }
-
-    .content__body--2col p { max-width: 44ch; }
-    /* Reset the p+p margin that bleeds into grid columns */
-    .content__body--2col p + p { margin-top: 0; }
-
-    /* ── MVP BADGE ── */
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-top: var(--sp-6);
-      padding: 0.5rem 0.875rem;
-      border: 1px solid var(--c-rule);
-      background: var(--c-surface);
-      font-family: var(--ff-display);
-      font-size: 0.6rem;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--c-muted);
-      text-decoration: none;
-      transition: border-color 0.15s, color 0.15s;
-    }
-    .badge:hover { border-color: var(--c-mid); color: var(--c-ink); }
-    .badge__dot {
-      width: 5px; height: 5px;
-      border-radius: 50%;
-      background: var(--c-accent);
-      flex-shrink: 0;
-    }
-
-    /* ── EMAIL CTA ── */
-    .cta-email {
-      display: inline-block;
-      margin-top: var(--sp-6);
-      font-family: var(--ff-display);
-      font-size: var(--t-label);
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--c-ink);
-      text-decoration: none;
-      border-bottom: 1px solid var(--c-ink);
-      padding-bottom: 3px;
-      transition: opacity 0.15s;
-    }
-    .cta-email:hover { opacity: 0.45; }
-
-    /* ── BLEED — STUDIO ── */
-    .bleed {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-    }
-
-    .bleed__photo {
-      overflow: hidden;
-      min-height: 500px;
-    }
-    .bleed__photo img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-    }
-
-    .bleed__panel {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      background: var(--c-ink);
-      padding: var(--sp-16) var(--gutter);
-      text-decoration: none;
-      color: inherit;
-      transition: background 0.18s;
-    }
-    .bleed__panel:hover { background: #1c1c1c; }
-    .bleed__panel:hover .bleed__arrow { transform: translateX(5px); }
-
-    .bleed__kicker {
-      font-family: var(--ff-display);
-      font-size: var(--t-label);
-      font-weight: var(--w-label);
-      letter-spacing: var(--ls-label);
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.28);
-      margin-bottom: var(--sp-2);
-    }
-
-    .bleed__title {
-      font-family: var(--ff-display);
-      font-size: clamp(2rem, 3.5vw, 3rem);
-      font-weight: 200;
-      letter-spacing: -0.03em;
-      line-height: 1.05;
-      color: var(--c-white);
-      margin-bottom: var(--sp-6);
-    }
-
-    .bleed__sub {
-      font-family: var(--ff-body);
-      font-size: var(--t-body);
-      font-weight: 300;
-      line-height: 1.75;
-      color: rgba(255,255,255,0.45);
-      max-width: 34ch;
-      margin-bottom: var(--sp-8);
-    }
-
-    .bleed__cta-row {
-      display: flex;
-      align-items: center;
-      gap: var(--sp-2);
-      font-family: var(--ff-display);
-      font-size: var(--t-label);
-      font-weight: 700;
-      letter-spacing: var(--ls-label);
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.38);
-    }
-
-    .bleed__arrow {
-      display: inline-block;
-      font-style: normal;
-      transition: transform 0.18s;
-    }
-
-    /* ── FOOTER ── */
-    .footer {
-      border-top: 1px solid var(--c-rule);
-      padding-top: var(--sp-6);
-      padding-bottom: var(--sp-6);
-    }
-
-    .footer__row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: var(--sp-3);
-    }
-
-    .footer__logo img { height: 40px; width: auto; opacity: 0.35; }
-
-    .footer__links {
-      display: flex;
-      gap: var(--sp-6);
-      list-style: none;
-    }
-    .footer__links a {
-      font-family: var(--ff-display);
-      font-size: var(--t-label);
-      font-weight: 600;
-      letter-spacing: var(--ls-label);
-      text-transform: uppercase;
-      color: var(--c-muted);
-      text-decoration: none;
-      transition: color 0.15s;
-    }
-    .footer__links a:hover { color: var(--c-ink); }
-
-    .footer__copy {
-      width: 100%;
-      margin-top: var(--sp-3);
-      font-size: 0.75rem;
-      letter-spacing: 0.02em;
-      color: var(--c-muted);
-    }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 860px) {
-      .bleed { grid-template-columns: 1fr; }
-      .bleed__photo { min-height: 300px; }
-      .bleed__panel { padding: var(--sp-12) var(--gutter); }
-    }
-
-    @media (max-width: 680px) {
-      .section__row {
-        grid-template-columns: 1fr;
-        gap: var(--sp-2) 0;
-      }
-      .label { display: none; }
-      .content__body--2col {
-        grid-template-columns: 1fr;
-        gap: var(--sp-2) 0;
-      }
-      .hero { padding-top: var(--sp-12); padding-bottom: var(--sp-8); }
-      .section { padding-top: var(--sp-8); padding-bottom: var(--sp-8); }
-      .transition-band__inner {
-        grid-template-columns: 1fr;
-        gap: var(--sp-1) 0;
-      }
-      .transition-band__label { display: none; }
-    }
-
-    @media (max-width: 420px) {
-      .nav__link { display: none; }
-    }
-  </style>
+  <link rel="preload" href="assets/fonts/lexend-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/hero-watering.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- NAV -->
-  <nav class="nav wrap">
-    <a href="/" class="nav__logo">
-      <img src="assets/acbc-logo.png" alt="ACBC Consulting"/>
-    </a>
-  </nav>
-
-  <!-- TRANSITION BAND -->
-  <div class="transition-band wrap">
-    <div class="transition-band__inner">
-      <span class="transition-band__label">Notice</span>
-      <p class="transition-band__message">ACBC Consulting has a new home. Find our current work at <a href="https://www.acbc-studio.com" target="_blank" rel="noopener" class="transition-band__link">acbc-studio.com →</a></p>
+  <!-- 1 · Top bar -->
+  <div class="topbar">
+    <div class="topbar__inner">
+      <p class="topbar__text">New from ACBC: a studio for <span class="topbar__who">public agency and nonprofit </span>teams changing how they work with communities.</p>
+      <a class="topbar__link label" href="https://acbc-studio.com">Visit the studio →</a>
     </div>
   </div>
 
+  <!-- 2 · Header -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="#top"><img src="assets/logo.svg" alt="ACBC Consulting" width="192" height="48"></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#clients">Clients</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-  <!-- MVP EQUITY PARTNER -->
-  <div class="section wrap">
-    <div class="section__row">
-      <p class="label">Massachusetts<br/>EEA MVP 2.0</p>
-      <div>
-        <h2 class="content__heading">MVP 2.0 Equity Partner</h2>
-        <div class="content__body content__body--2col">
-          <p>ACBC Consulting is an official Equity Partner of the Massachusetts Executive Office of Energy and Environmental Affairs (EEA) Municipal Vulnerability Preparedness (MVP) 2.0 program.</p>
-          <p>As an MVP Equity Partner, we support municipalities across the Commonwealth in centering equity in their climate resilience planning — surfacing the invisible structures that determine who is protected, who carries risk, and who shapes the response.</p>
+  <main id="main">
+
+    <!-- 3 · Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__row">
+        <div class="hero__text">
+          <p class="label hero__label">For equity-centered nonprofits and consulting firms</p>
+          <h1 class="h1" id="hero-title">Climate, housing and health expertise, before and after engagement.</h1>
+          <p class="hero__lead">We write questions that leave room for how all three connect in people’s daily lives, then turn what you hear into findings your team can act on.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#services"><span class="btn__pill">See our services</span><span class="btn__dot" aria-hidden="true"><svg viewBox="0 0 12 20"><path d="M2 2 L10 10 L2 18"/></svg></span></a>
+            <a class="btn btn--outline" href="mailto:hello@acbcconsulting.com?subject=Help%20with%20a%20project&amp;body=Hi%20ACBC%20Consulting%2C%0D%0A%0D%0AOur%20organization%20and%20project%3A%0D%0A%0D%0AWhere%20we%20are%20now%20(before%20or%20after%20engagement)%3A%0D%0A%0D%0AWhat%20we%27d%20like%20help%20with%20(such%20as%20planning%2C%20guides%2C%20analysis%20or%20a%20report)%3A%0D%0A%0D%0AOur%20timeline%20or%20deadline%3A%0D%0A%0D%0AThank%20you%2C%0D%0A"><span class="btn__pill">Tell us about your project</span></a>
+          </div>
         </div>
-        <a class="badge" href="https://www.mass.gov/info-details/mvp-20-equity-partners" target="_blank" rel="noopener">
-          <span class="badge__dot"></span>
-          Mass EEA MVP 2.0 Equity Partner
-        </a>
+        <div class="hero__pics">
+          <picture class="hero__photo">
+            <source srcset="assets/hero-watering.webp" type="image/webp">
+            <img src="assets/hero-watering.jpg" alt="A watering can pouring over young garden greens" width="1100" height="1100" fetchpriority="high">
+          </picture>
+          <div class="hero__tile hero__tile--solid" aria-hidden="true"></div>
+          <div class="hero__tile hero__tile--art">
+            <picture>
+              <source srcset="assets/illustration-hands-together.webp" type="image/webp">
+              <img src="assets/illustration-hands-together.png" alt="Four people with their hands together" width="798" height="634">
+            </picture>
+          </div>
+        </div>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <!-- STUDIO — full-frame bleed -->
-  <div class="bleed">
-    <div class="bleed__photo">
-      <img src="assets/hero.jpeg" sizes="50vw" alt="" loading="lazy"/>
-    </div>
-    <a href="https://www.acbc-studio.com" target="_blank" rel="noopener" class="bleed__panel">
-      <p class="bleed__kicker">We've moved</p>
-      <h2 class="bleed__title">ACBC Studio</h2>
-      <p class="bleed__sub">Our strategy and systems design practice has a new home. The work, the team, and the approach you know from ACBC Consulting continues — now under one roof at ACBC Studio.</p>
-      <p class="bleed__sub">Moving justice from aspirational to operational.</p>
-      <p class="bleed__cta-row">Visit acbc-studio.com <em class="bleed__arrow">→</em></p>
-    </a>
-  </div>
+    <!-- 4 · Why teams bring us in -->
+    <section class="why" id="why" aria-labelledby="why-title">
+      <div class="wrap why__inner">
+        <div class="why__intro">
+          <p class="label">Why teams bring us in</p>
+          <h2 class="h2" id="why-title">You put equity first and plan with communities. Doing that well takes time and expertise that are hard to find in one team.</h2>
+        </div>
+        <div class="why__cards">
+          <div class="card card--a">
+            <h3 class="h-sm">Prep gets rushed and notes pile up on the same few people.</h3>
+            <p>We write the guides before and analyze the notes after, so your team can focus on the people in the room.</p>
+          </div>
+          <div class="card card--b">
+            <h3 class="h-sm">The project needs a specialist you don’t have on staff.</h3>
+            <p>We bring health and housing expertise to climate projects, and health and climate expertise to community development, so you won’t have to explain your field.</p>
+          </div>
+          <div class="card card--a">
+            <h3 class="h-sm">You want to say yes to the work, but can’t hire someone full time for it.</h3>
+            <p>Bring us in for one project or as a fractional partner, and you’ll have the time and expertise the work calls for.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  <!-- FOOTER -->
-  <footer class="footer wrap">
-    <div class="footer__row">
-      <a href="/" class="footer__logo">
-        <img src="assets/acbc-logo.png" alt="ACBC Consulting"/>
-      </a>
-      <ul class="footer__links">
-        <li><a href="https://www.acbc-studio.com" target="_blank" rel="noopener">ACBC Studio</a></li>
-        <li><a href="https://www.linkedin.com/company/acbc-consulting" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a href="mailto:hello@acbcconsulting.com">Contact</a></li>
-      </ul>
-      <p class="footer__copy">© 2026 Business Scientifics, Inc. dba ACBC Consulting. All rights reserved.</p>
+    <!-- 5 · Testimonial -->
+    <section class="testimonial" id="testimonial" aria-label="Client testimonial">
+      <div class="wrap testimonial__inner">
+        <figure>
+          <blockquote>
+            <p>“It’s hard to find people that deeply understand the intersection between community wellbeing, health, and extreme weather events… Oftentimes you don’t have capacity to drive this kind of projects forward, and ACBC was the perfect match to help me fill that gap.”</p>
+          </blockquote>
+          <figcaption><strong>Mariangelí Echevarría-Ramos</strong><br>Climate &amp; Social Resilience Program Manager, Mystic River Watershed Association</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 6 · Services -->
+    <section class="wrap services" id="services" aria-labelledby="services-title">
+      <div class="section-head">
+        <div class="section-head__main">
+          <p class="label">Our services</p>
+          <h2 class="h2" id="services-title">Walk into every session ready, and come back to findings you can use.</h2>
+        </div>
+        <p class="section-head__aside">Choose what you need, before engagement, after or both.</p>
+      </div>
+
+      <div class="services__cols">
+        <div class="services__col">
+          <div class="services__art services__art--a">
+            <picture>
+              <source srcset="assets/illustration-planting-seeds.webp" type="image/webp">
+              <img src="assets/illustration-planting-seeds.png" alt="A hand dropping seeds into soil" width="659" height="509" loading="lazy">
+            </picture>
+          </div>
+          <h3 class="h-col services__col-title">Before engagement</h3>
+          <div class="service">
+            <p class="service__name">Engagement design</p>
+            <h4 class="h-sm">Questions people want to answer</h4>
+            <p>We plan them with you, along with the activities, around what you want to learn and the time people have to give.</p>
+          </div>
+          <div class="service">
+            <p class="service__name">Data collection toolkits</p>
+            <h4 class="h-sm">Facilitators free to focus on the conversation</h4>
+            <p>We write the guides, surveys and note templates, so you can compare what people said from one session to the next.</p>
+          </div>
+          <div class="service">
+            <p class="service__name">Data management</p>
+            <h4 class="h-sm">Notes that are ready when you are</h4>
+            <p>We organize and track your notes and transcripts as they come in, and flag gaps early, while there’s still time to fill them.</p>
+          </div>
+        </div>
+
+        <div class="services__col">
+          <div class="services__art services__art--b">
+            <picture>
+              <source srcset="assets/illustration-watering.webp" type="image/webp">
+              <img src="assets/illustration-watering.png" alt="A watering can over a growing plant" width="584" height="650" loading="lazy">
+            </picture>
+          </div>
+          <h3 class="h-col services__col-title">After engagement</h3>
+          <div class="service">
+            <p class="service__name">Coding and synthesis</p>
+            <h4 class="h-sm">Room for what seems off topic</h4>
+            <p>We read and code every note, then show you the patterns, the surprises and where people’s experiences differ.</p>
+          </div>
+          <div class="service">
+            <p class="service__name">Frameworks and diagrams</p>
+            <h4 class="h-sm">One picture everyone can plan from</h4>
+            <p>We turn the findings into a framework, logic model or diagram for your team and partners.</p>
+          </div>
+          <div class="service">
+            <p class="service__name">Reporting</p>
+            <h4 class="h-sm">A report you can share with everyone</h4>
+            <p>We write it in plain language, with clear recommendations, for your team and the people who took part.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="services__more">
+        <div class="services__more-text">
+          <h3 class="h-sm">Don’t see what you need?</h3>
+          <p>If it helps you prepare for engagement or use what you heard, we can probably take it on. We just leave facilitating the sessions to your team.</p>
+        </div>
+        <a class="btn btn--primary" href="mailto:hello@acbcconsulting.com?subject=Help%20with%20a%20project&amp;body=Hi%20ACBC%20Consulting%2C%0D%0A%0D%0AOur%20organization%20and%20project%3A%0D%0A%0D%0AWhere%20we%20are%20now%20(before%20or%20after%20engagement)%3A%0D%0A%0D%0AWhat%20we%27d%20like%20help%20with%20(such%20as%20planning%2C%20guides%2C%20analysis%20or%20a%20report)%3A%0D%0A%0D%0AOur%20timeline%20or%20deadline%3A%0D%0A%0D%0AThank%20you%2C%0D%0A"><span class="btn__pill">Tell us about your project</span><span class="btn__dot" aria-hidden="true"><svg viewBox="0 0 12 20"><path d="M2 2 L10 10 L2 18"/></svg></span></a>
+      </div>
+    </section>
+
+    <!-- 7 · Clients -->
+    <section class="clients" id="clients" aria-labelledby="clients-title">
+      <div class="wrap clients__inner">
+        <div class="clients__intro">
+          <h2 class="h2" id="clients-title">Who we’ve worked with</h2>
+          <p>A project like yours usually involves a city or town, a consulting firm and community organizations. We’ve worked with all three, so we know what each one needs to act on what people said.</p>
+        </div>
+
+        <div class="clients__lists">
+          <div class="client-group">
+            <h3 class="label">Planning and design firms</h3>
+            <ul class="client-list" role="list">
+              <li>Linnean Solutions</li>
+              <li><span class="no-calt">3x3 Design</span></li>
+              <li>Buro Happold</li>
+            </ul>
+          </div>
+          <div class="client-group">
+            <h3 class="label">Cities, towns and state</h3>
+            <ul class="client-list" role="list">
+              <li>City of Boston</li>
+              <li>City of Medford</li>
+              <li>City of Everett</li>
+              <li>City of Chelsea</li>
+              <li>Town of Acton</li>
+              <li>Town of Lynnfield</li>
+              <li class="wide">Massachusetts Executive Office of Energy and Environmental Affairs</li>
+            </ul>
+          </div>
+          <div class="client-group">
+            <h3 class="label">Coalitions and nonprofits</h3>
+            <ul class="client-list" role="list">
+              <li>Mystic River Watershed Association</li>
+              <li>Mystic Community Market</li>
+              <li>Everett Community Growers</li>
+              <li>Malden Overcoming Addiction</li>
+              <li><span class="nowrap">Mystic Valley Public Health Coalition</span></li>
+            </ul>
+          </div>
+          <p class="clients__note">Most of this work was done remotely, across time zones.</p>
+        </div>
+
+        <div class="mvp" id="mvp">
+          <picture class="mvp__art">
+            <source srcset="assets/illustration-planting-tree.webp" type="image/webp">
+            <img src="assets/illustration-planting-tree.png" alt="Two people planting a young tree" width="720" height="579" loading="lazy">
+          </picture>
+          <div class="mvp__text">
+            <h3 class="h-sm">We’re a state-contracted Equity Partner for Massachusetts’ MVP 2.0 program.</h3>
+            <p>Municipal Vulnerability Preparedness (MVP) 2.0 helps cities and towns prepare for climate change, with a focus on equity. We coach municipal staff, community members and their planning vendors on social vulnerability, inclusive engagement and the equity impacts of projects, and we’ll bring the same knowledge to yours.</p>
+            <a class="text-link" href="https://www.mass.gov/info-details/mvp-20-equity-partners">Find us on mass.gov →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 · About -->
+    <section class="wrap about" id="about" aria-labelledby="about-title">
+      <div class="about__row">
+        <picture class="about__photo">
+          <source srcset="assets/andreanne-chu.webp" type="image/webp">
+          <img src="assets/andreanne-chu.jpg" alt="Andréanne Chu, smiling, in glasses and a navy cardigan" width="790" height="988" loading="lazy">
+        </picture>
+        <div class="about__text">
+          <p class="label">Andréanne, founding principal and project director</p>
+          <h2 class="h2" id="about-title">We’ve been in the room, so we know what it takes before and after.</h2>
+          <p>Hi, I’m Andréanne. I started ACBC in 2020 because I believe planning is only just when it’s done with the people most affected. I’ve carried that with me from food security at a city health department to mental and behavioral health, and now to climate resilience and housing.</p>
+          <p>You probably already know how to run a good session. We’ve run them too, in research, planning and assessments, and we’ve seen how much depends on what happens around them. That’s why we put what we’ve learned into supporting you before and after. My PhD taught me to do both with care, from shaping the questions to working through pages of notes, and I still do that as a postdoctoral researcher at the Barcelona Lab for Urban Environmental Justice.</p>
+          <p>I direct every project, and our remote team brings the same care to yours that you bring to your communities, especially on the stressful days.</p>
+          <a class="text-link" href="https://www.linkedin.com/in/andreannechu">Connect on LinkedIn →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9 · Invitation -->
+    <section class="invite on-dark" id="start" aria-labelledby="start-title">
+      <div class="invite__row">
+        <div class="invite__text">
+          <h2 class="h2" id="start-title">How many weeks until your first session?</h2>
+          <p>The questions need to be settled before the guides can be written, and the guides need to be ready before your facilitators can practice with them. If you count back from your first session, the time to start is probably now.</p>
+          <p><strong>Sessions already done?</strong> The conversations are still fresh, people are waiting to hear what came of them, and the report has a due date. The next few weeks matter most, and they’re often when the next project begins.</p>
+          <p><strong>Write to us early to save a spot.</strong> We only take on a few projects at a time, so Andréanne can direct each one closely. A short note is enough to start, even if the details aren’t settled.</p>
+          <a class="btn btn--cotton" href="mailto:hello@acbcconsulting.com?subject=Help%20with%20a%20project&amp;body=Hi%20ACBC%20Consulting%2C%0D%0A%0D%0AOur%20organization%20and%20project%3A%0D%0A%0D%0AWhere%20we%20are%20now%20(before%20or%20after%20engagement)%3A%0D%0A%0D%0AWhat%20we%27d%20like%20help%20with%20(such%20as%20planning%2C%20guides%2C%20analysis%20or%20a%20report)%3A%0D%0A%0D%0AOur%20timeline%20or%20deadline%3A%0D%0A%0D%0AThank%20you%2C%0D%0A"><span class="btn__pill">Tell us about your project</span><span class="btn__dot" aria-hidden="true"><svg viewBox="0 0 12 20"><path d="M2 2 L10 10 L2 18"/></svg></span></a>
+        </div>
+        <picture class="invite__photo">
+          <source srcset="assets/seedlings.webp" type="image/webp">
+          <img src="assets/seedlings.jpg" alt="Seedlings sprouting in a tray of soil" width="2400" height="1600" loading="lazy">
+        </picture>
+      </div>
+    </section>
+
+    <!-- 10 · Steps -->
+    <section class="steps" id="next" aria-labelledby="next-title">
+      <div class="wrap steps__inner">
+        <h2 class="h2" id="next-title">What happens when you write to us</h2>
+        <ol class="steps__list" role="list">
+          <li class="step">
+            <span class="h-col step__num" aria-hidden="true">1</span>
+            <h3 class="h-sm">Share your project</h3>
+            <p><a href="mailto:hello@acbcconsulting.com?subject=Help%20with%20a%20project&amp;body=Hi%20ACBC%20Consulting%2C%0D%0A%0D%0AOur%20organization%20and%20project%3A%0D%0A%0D%0AWhere%20we%20are%20now%20(before%20or%20after%20engagement)%3A%0D%0A%0D%0AWhat%20we%27d%20like%20help%20with%20(such%20as%20planning%2C%20guides%2C%20analysis%20or%20a%20report)%3A%0D%0A%0D%0AOur%20timeline%20or%20deadline%3A%0D%0A%0D%0AThank%20you%2C%0D%0A">Email us</a> about what you need. We aim to reply within two business days.</p>
+          </li>
+          <li class="step">
+            <span class="h-col step__num" aria-hidden="true">2</span>
+            <h3 class="h-sm">We talk it through</h3>
+            <p>We set up a video call to go over what you need and see if we’re a good fit.</p>
+          </li>
+          <li class="step">
+            <span class="h-col step__num" aria-hidden="true">3</span>
+            <h3 class="h-sm">We agree on terms</h3>
+            <p>You get a scope of work and contract, priced by project, hour or retainer.</p>
+          </li>
+          <li class="step">
+            <span class="h-col step__num" aria-hidden="true">4</span>
+            <h3 class="h-sm">We get to work</h3>
+            <p>We share drafts as we go, and your team’s feedback shapes the final version.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 11 · ACBC Studio -->
+    <section class="studio" id="studio" aria-labelledby="studio-title">
+      <div class="wrap studio__inner">
+        <div class="studio__panel">
+          <img class="studio__logo" src="assets/studio-logo-white.svg" alt="ACBC Studio" width="241" height="26" loading="lazy">
+          <h2 class="h-col" id="studio-title">Some of this work only your team can do.</h2>
+          <p>How your team listens, decides and keeps its commitments is yours to practice. At ACBC Studio, public agency and nonprofit teams do that with Andréanne alongside them.</p>
+        </div>
+        <div class="studio__links">
+          <a class="studio-row" href="https://acbc-studio.com/unlearning">
+            <span class="h-sm">Un-Learning Series →</span>
+            <span>Start with what your degree left out about community engagement.</span>
+          </a>
+          <a class="studio-row" href="https://acbc-studio.com/sensemaking">
+            <span class="h-sm">Sensemaking →</span>
+            <span>Find the priorities in what people told you, together as a team.</span>
+          </a>
+          <a class="studio-row" href="https://acbc-studio.com/wayfinding">
+            <span class="h-sm">Wayfinding →</span>
+            <span>Keep a senior advisor beside you while new ways of working take hold.</span>
+          </a>
+          <a class="btn btn--peach" href="https://acbc-studio.com"><span class="btn__pill">Visit ACBC Studio</span><span class="btn__dot" aria-hidden="true"><svg viewBox="0 0 12 20"><path d="M2 2 L10 10 L2 18"/></svg></span></a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 12 · Footer -->
+  <footer class="site-footer on-dark" id="contact">
+    <div class="wrap site-footer__inner">
+      <div class="site-footer__top">
+        <img class="site-footer__logo" src="assets/logo-white.svg" alt="ACBC Consulting" width="224" height="56" loading="lazy">
+        <div class="site-footer__cols">
+          <div class="site-footer__col">
+            <p class="label">Get in touch</p>
+            <a class="text-link" href="mailto:hello@acbcconsulting.com">hello@acbcconsulting.com</a>
+          </div>
+          <div class="site-footer__col">
+            <p class="label">ACBC Studio</p>
+            <a class="text-link" href="https://acbc-studio.com">acbc-studio.com</a>
+          </div>
+        </div>
+      </div>
+      <p class="site-footer__note">MVP 2.0 is a program of the Massachusetts Executive Office of Energy and Environmental Affairs (EEA). This website belongs to ACBC Consulting and doesn’t speak for the Commonwealth.</p>
     </div>
   </footer>
-
-  <script>
-    (function () {
-      var el = document.getElementById('hero-visible');
-      var triggered = false;
-      function trigger() {
-        if (triggered) return;
-        triggered = true;
-        el.classList.add('visible');
-        window.removeEventListener('scroll', onScroll);
-      }
-      function onScroll() {
-        if (window.scrollY > 40) trigger();
-      }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      // Fallback: trigger after 6s if user never scrolls
-      setTimeout(trigger, 6000);
-    })();
-  </script>
 </body>
 </html>
